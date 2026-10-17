@@ -39,6 +39,30 @@ h1 {
     margin-bottom: 15px;
 }
 
+.label-toggle {
+    align-self: flex-end;
+    min-height: 44px;
+    padding: 5px 12px;
+    border: 1px solid #bbb;
+    border-radius: 4px;
+    background: #f5f5f5;
+    color: #111;
+    font-size: 16px;
+    font-weight: bold;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.label-toggle[aria-pressed="true"] {
+    background: #d9eaff;
+    border-color: #2196f3;
+}
+
+.label-toggle:focus-visible {
+    outline: 3px solid #2196f3;
+    outline-offset: 2px;
+}
+
     .legend span {
         display: flex;
         align-items: center;
@@ -278,6 +302,16 @@ h1 {
     .legend,
     .hint {
         display: none;
+    }
+
+    .controls {
+        flex-wrap: wrap;
+    }
+
+    .label-toggle {
+        min-height: 34px;
+        padding: 2px 8px;
+        font-size: 14px;
     }
 
     .fretboard {

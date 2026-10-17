@@ -1,4 +1,4 @@
-﻿@page "/"
+@page "/"
 @page "/fretboard"
 
 
@@ -70,6 +70,11 @@
             </label>
         }
 
+        <button type="button" class="label-toggle"
+                aria-label="音名表示" aria-pressed="@(ShowNoteNames ? "true" : "false")"
+                @onclick="ToggleNoteLabels">
+            @(ShowNoteNames ? "度数表示に切替" : "音名表示に切替")
+        </button>
     </div>
 
     <div class="legend">
@@ -144,7 +149,7 @@
                             <div class="degree @GetDegreeClass(interval)"
                                  title="@GetNoteName(note) / @GetDegreeLabel(interval)">
 
-                                @GetDegreeLabel(interval)
+                                @(ShowNoteNames ? GetNoteName(note) : GetDegreeLabel(interval))
 
                             </div>
                         }
@@ -170,6 +175,12 @@
     private string Mode { get; set; } = "Scale";
     private string Scale { get; set; } = "Major";
     private string Chord { get; set; } = "Major";
+    private bool ShowNoteNames { get; set; }
+
+    private void ToggleNoteLabels()
+    {
+        ShowNoteNames = !ShowNoteNames;
+    }
 
     private readonly string[] RootNames =
     {
