@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#101c29">
 <meta name="description" content="コード進行に合わせ、ギター指板上のアルペジオ運指を1音ずつ光で追う練習アプリ。">
-<title>ChordFlow — コードトーン・アルペジオ練習 v1.1</title>
+<title>ChordFlow — コードトーン・アルペジオ練習 v1.2</title>
 <style>
 :root{color-scheme:dark;--bg:#0c1520;--bg2:#121f2d;--card:#172737;--card2:#1b2e40;--line:#314456;--text:#eff5f8;--muted:#a6b5c0;--sub:#748b9a;--accent:#f8b75c;--accent2:#ffe4b2;--mint:#88d9ca;--danger:#ff9898;--shadow:0 20px 70px rgba(0,0,0,.20)}
 *{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:Inter,"Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,system-ui,sans-serif;background:radial-gradient(ellipse at 12% 8%,#1e3447 0,transparent 34%),radial-gradient(ellipse at 90% 5%,#182c39 0,transparent 32%),var(--bg);color:var(--text)}button,select,input,textarea{font:inherit}button{cursor:pointer}button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #f8b75c;outline-offset:3px}h1,h2,h3,p{margin:0}
@@ -14,12 +14,12 @@
 .intro{margin-bottom:29px}.intro h1{font-size:clamp(25px,3.2vw,42px);line-height:1.25;letter-spacing:.01em;font-weight:800}.intro h1 em{font-style:normal;color:var(--accent)}.intro p{font-size:14px;line-height:1.85;color:var(--muted);margin-top:9px}
 .layout{display:grid;grid-template-columns:minmax(295px,348px) minmax(0,1fr);gap:20px;align-items:start}.panel{background:linear-gradient(170deg,rgba(27,47,64,.94),rgba(19,34,49,.97));border:1px solid var(--line);border-radius:19px;box-shadow:var(--shadow)}.settings{padding:23px 21px}.section-heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:21px}.section-heading h2{font-size:15px;letter-spacing:.025em}.small-index{font-size:10px;letter-spacing:.2em;color:var(--mint);font-weight:800}.field{margin-bottom:18px}.field label,.group-label{font-size:12px;color:#bfcdd7;font-weight:700;display:flex;align-items:center;justify-content:space-between;margin-bottom:9px}.field .hint{font-size:11px;color:var(--sub);font-weight:500}select,input[type=text],input[type=number],textarea{width:100%;border:1px solid #415667;color:var(--text);background:#0f1d2b;border-radius:10px;padding:11px 12px;min-height:44px;outline:none}select{padding-right:22px}option{background:#0f1d2b}textarea{resize:vertical;min-height:69px;line-height:1.6}.fieldgrid{display:grid;grid-template-columns:1fr 1fr;gap:13px}.fieldgrid .field{min-width:0}.tempo-box{display:grid;grid-template-columns:1fr 83px;align-items:center;gap:11px}.tempo-box input[type=range]{width:100%;accent-color:var(--accent);height:24px;cursor:pointer}.tempo-box input[type=number]{text-align:center;font-size:18px;font-weight:800;color:var(--accent)}.segmented{display:flex;gap:5px;padding:5px;background:#0f1d2b;border:1px solid #3d5263;border-radius:11px}.segmented button{flex:1;border:1px solid transparent;border-radius:8px;color:#b4c4ce;background:transparent;font-weight:700;padding:9px 4px;font-size:12px;min-width:0}.segmented button.active{background:#304455;border-color:#526273;color:var(--accent2);box-shadow:0 2px 6px #0003}.mode-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.mode-grid button{min-height:39px;border:1px solid #3d5565;border-radius:9px;background:#142433;color:#b7c9d2;font-size:12px;font-weight:700}.mode-grid button.active{border-color:#e0a65a;color:#ffddaa;background:#3a332b}.mode-grid button:last-child{grid-column:1/-1}.switchrow{margin-top:7px;display:flex;align-items:center;justify-content:space-between;padding:14px 0 2px;border-top:1px solid #2f4353}.switchrow label{font-size:12px;font-weight:700;color:#c8d8dd;cursor:pointer}.switch{appearance:none;display:block;width:44px;height:25px;border-radius:20px;border:1px solid #587181;background:#263948;position:relative;cursor:pointer;transition:.2s}.switch:before{content:"";position:absolute;left:3px;top:3px;width:17px;height:17px;border-radius:50%;background:#a7b6bf;transition:.2s}.switch:checked{background:#b97e3b;border-color:#e3ad66}.switch:checked:before{transform:translateX(19px);background:#fff0d7}.custom{margin-top:9px;padding:13px;border:1px solid #3e5863;border-radius:11px;background:#132533}.custom small{display:block;color:var(--muted);font-size:11px;margin:6px 0 11px}.apply{width:100%;border:1px solid #668780;background:#2b5655;color:#eafff9;border-radius:9px;padding:9px;font-size:12px;font-weight:750}.statusmsg{color:var(--danger);min-height:14px;font-size:11px;margin-top:7px;line-height:1.5}
 .main{min-width:0;display:flex;flex-direction:column;gap:17px}.playing{padding:20px 24px 22px}.meta-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:19px}.meta-row .overline{font-size:10px;letter-spacing:.2em;color:var(--mint);font-weight:800}.meta-right{font-size:12px;color:#b0c3cc}.now-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(135px,.62fr);gap:20px;align-items:center}.now-chord{font-size:clamp(54px,7vw,90px);font-weight:820;letter-spacing:-.055em;color:#fff5e6;line-height:1.05}.now-chord small{color:var(--accent);font-size:25px;letter-spacing:0}.now-sub{font-size:12px;color:#a7bbc5;margin-top:6px}.root-start{font-size:12px;color:#e2bc7b;margin-top:8px;line-height:1.55}.root-start strong{color:#ffe6b5;font-weight:800}.next-wrap{border-left:1px solid #426076;padding-left:26px}.next-wrap label{display:block;color:var(--muted);font-size:11px;letter-spacing:.15em;font-weight:750}.next-wrap strong{display:block;font-size:29px;color:#e6edf0;margin:7px 0 4px}.next-wrap span{font-size:12px;color:var(--sub)}.barbeat{margin-top:21px;display:flex;justify-content:space-between;align-items:center;gap:12px}.beats{display:flex;align-items:center;gap:8px}.beat{width:29px;height:30px;border-radius:9px;display:grid;place-items:center;background:#0f1b28;border:1px solid #344b59;color:#7f99a8;font-size:12px;font-weight:800;transition:background .08s,color .08s,border .08s}.beat.on{background:#eeb45b;border-color:#ffcc80;color:#2a251c;box-shadow:0 0 19px #eeb45b35}.time-label{font-size:12px;color:#abbfc8}.active-note{border:1px solid #4b636f;background:#1d3442;border-radius:13px;padding:14px 16px;min-width:165px;text-align:right}.active-note .active-prefix{font-size:10px;color:#9db8c0;letter-spacing:.13em}.active-note .active-details{font-size:23px;color:var(--accent);margin-top:5px;font-weight:800}.active-note .active-details span{color:#d7e6ea;font-size:12px;font-weight:500}
-.fretboard{padding:19px 20px 20px;overflow:hidden}.fret-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:12px}.fret-top h2{font-size:16px}.fret-top p{font-size:12px;color:var(--muted);margin-top:5px}.legend{display:flex;gap:12px;align-items:center;justify-content:flex-end;flex-wrap:wrap;font-size:11px;color:#c3d0d4}.legend i{display:inline-block;width:13px;height:13px;border-radius:50%;vertical-align:-2px;margin-right:5px;border:1px solid #b4cbd1;background:#1e3442}.legend i.hot{background:var(--accent);border-color:#ffe0a6;box-shadow:0 0 10px #f2b95b70}.board-scroll{overflow:auto;padding-bottom:3px;scrollbar-width:thin;scrollbar-color:#567184 transparent}.board-scroll svg{display:block;width:100%;height:auto;min-width:830px;user-select:none}.board-scroll svg text{font-family:Inter,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif}.board-footer{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:11px;color:#91a8b6;font-size:11px}.direction{white-space:nowrap}.board-tip{color:#8cabb3}.phrase{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;align-items:center}.phrase .phrase-title{font-size:11px;color:#92aab8;margin-right:4px}.tone-pill{display:grid;place-items:center;width:39px;height:35px;border-radius:9px;border:1px solid #405769;background:#102333;color:#b3cbd2;font-size:12px;font-weight:750;transition:.1s}.tone-pill.active{background:#f4bd6c;border-color:#ffdfa6;color:#2e271c}.tone-pill.done{border-color:#5f6a65;color:#d3e4da}
+.fretboard{padding:19px 20px 20px;overflow:hidden}.fret-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:12px}.fret-top h2{font-size:16px}.fret-top p{font-size:12px;color:var(--muted);margin-top:5px}.legend{display:flex;gap:12px;align-items:center;justify-content:flex-end;flex-wrap:wrap;font-size:11px;color:#c3d0d4}.legend i{display:inline-block;width:13px;height:13px;border-radius:50%;vertical-align:-2px;margin-right:5px;border:1px solid #b4cbd1;background:#1e3442}.legend i.hot{background:var(--accent);border-color:#ffe0a6;box-shadow:0 0 10px #f2b95b70}.board-scroll{overflow:auto;padding-bottom:3px;scrollbar-width:thin;scrollbar-color:#567184 transparent}.board-scroll svg{display:block;width:auto;max-width:none;min-width:0;height:auto;user-select:none}.board-scroll svg text{font-family:Inter,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif}.board-footer{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 16px;margin-top:11px;color:#91a8b6;font-size:11px}.direction{white-space:nowrap}.board-tip{color:#8cabb3}.range-status{color:#e5bc82;font-weight:700;white-space:normal}.phrase{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;align-items:center}.phrase .phrase-title{font-size:11px;color:#92aab8;margin-right:4px}.tone-pill{display:grid;place-items:center;width:39px;height:35px;border-radius:9px;border:1px solid #405769;background:#102333;color:#b3cbd2;font-size:12px;font-weight:750;transition:.1s}.tone-pill.active{background:#f4bd6c;border-color:#ffdfa6;color:#2e271c}.tone-pill.done{border-color:#5f6a65;color:#d3e4da}
 .transport{padding:15px 19px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.buttons{display:flex;gap:9px;align-items:center}.primary{border:0;border-radius:12px;background:linear-gradient(130deg,#ffd292,#e7a44d);color:#27221e;font-weight:820;padding:14px 23px;min-width:150px;box-shadow:0 5px 14px #0003}.primary:hover{filter:brightness(1.07)}.secondary{border:1px solid #4a6274;border-radius:11px;background:#233848;color:#d4e4e9;font-weight:700;padding:13px 17px}.secondary:disabled{opacity:.45;cursor:not-allowed}.transport-note{font-size:11px;color:#9bb4c0;text-align:right;line-height:1.7}
 .progress{padding:18px 20px}.progress-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:13px}.progress-head h2{font-size:14px}.progress-head span{font-size:11px;color:var(--sub)}.bar-track{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.bar-cell{background:#112231;border:1px solid #344b5d;border-radius:10px;min-height:66px;text-align:left;color:#b7cbd2;padding:11px 10px;transition:.1s}.bar-cell .bar-number{display:block;font-size:10px;color:#819cab;margin-bottom:6px}.bar-cell .bar-name{display:block;font-size:15px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.bar-cell.on{background:#3f342b;border-color:#d69e55}.bar-cell.on .bar-number{color:#e5bb7d}.bar-cell.on .bar-name{color:#ffd49a}.bar-cell:focus-visible{outline:2px solid var(--accent)}.help{border:1px solid #304656;border-radius:14px;padding:15px 17px;color:#94aebb;font-size:12px;line-height:1.9;background:#102031}.help strong{font-weight:750;color:#bbd6db}.kbd{background:#2e4452;padding:1px 5px;border-radius:4px;border:1px solid #506775;color:#dce6e9}.footer{margin-top:27px;color:#758e9b;font-size:11px;display:flex;justify-content:space-between;gap:20px}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 @keyframes pulse{0%{filter:drop-shadow(0 0 3px #f9b55b88)}50%{filter:drop-shadow(0 0 11px #f9b55bcc)}100%{filter:drop-shadow(0 0 3px #f9b55b88)}}.target-dot{animation:pulse 1s ease-in-out infinite}.note-dot{transition:opacity .06s}
-@media(max-width:960px){.layout{grid-template-columns:1fr}.settings{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 20px}.settings>.section-heading,.settings>.field.wide,.settings>.switchrow{grid-column:1/-1}.fieldgrid{grid-column:1/-1}.settings .field{margin-bottom:15px}.board-scroll svg{min-width:770px}}
-@media(max-width:600px){.page{padding:18px 12px 36px}.top{margin-bottom:25px}.brandmark{width:39px;height:39px}.brandname{font-size:16px}.tagline{font-size:9px}.head-tag{font-size:10px;padding:7px 9px}.intro h1{font-size:26px}.intro p{font-size:12px}.layout{gap:12px}.panel{border-radius:15px}.settings{padding:19px 15px;grid-template-columns:1fr;gap:0}.settings>.section-heading,.settings>.field.wide,.settings>.switchrow,.fieldgrid{grid-column:auto}.fieldgrid{gap:11px}.playing{padding:18px 16px}.now-layout{gap:10px;grid-template-columns:1fr .7fr}.now-chord{font-size:60px}.next-wrap{padding-left:15px}.next-wrap strong{font-size:23px}.next-wrap label{font-size:10px}.barbeat{align-items:flex-end}.beat{width:26px;height:28px}.active-note{padding:9px 11px;min-width:130px}.active-note .active-details{font-size:19px}.fretboard{padding:16px 12px}.fret-top{flex-wrap:wrap}.legend{justify-content:flex-start}.board-scroll svg{min-width:750px}.transport{padding:13px;align-items:stretch}.buttons{width:100%}.primary{flex:1;min-width:0}.secondary{padding:13px}.transport-note{width:100%;text-align:left}.bar-track{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.bar-cell{min-height:59px;padding:9px}.bar-cell .bar-name{font-size:13px}.footer{flex-direction:column;gap:5px}.board-tip{display:none}}
+@media(max-width:960px){.layout{grid-template-columns:1fr}.settings{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 20px}.settings>.section-heading,.settings>.field.wide,.settings>.switchrow{grid-column:1/-1}.fieldgrid{grid-column:1/-1}.settings .field{margin-bottom:15px}.board-scroll svg{min-width:0}}
+@media(max-width:600px){.page{padding:18px 12px 36px}.top{margin-bottom:25px}.brandmark{width:39px;height:39px}.brandname{font-size:16px}.tagline{font-size:9px}.head-tag{font-size:10px;padding:7px 9px}.intro h1{font-size:26px}.intro p{font-size:12px}.layout{gap:12px}.panel{border-radius:15px}.settings{padding:19px 15px;grid-template-columns:1fr;gap:0}.settings>.section-heading,.settings>.field.wide,.settings>.switchrow,.fieldgrid{grid-column:auto}.fieldgrid{gap:11px}.playing{padding:18px 16px}.now-layout{gap:10px;grid-template-columns:1fr .7fr}.now-chord{font-size:60px}.next-wrap{padding-left:15px}.next-wrap strong{font-size:23px}.next-wrap label{font-size:10px}.barbeat{align-items:flex-end}.beat{width:26px;height:28px}.active-note{padding:9px 11px;min-width:130px}.active-note .active-details{font-size:19px}.fretboard{padding:16px 12px}.fret-top{flex-wrap:wrap}.legend{justify-content:flex-start}.board-scroll svg{min-width:0}.transport{padding:13px;align-items:stretch}.buttons{width:100%}.primary{flex:1;min-width:0}.secondary{padding:13px}.transport-note{width:100%;text-align:left}.bar-track{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.bar-cell{min-height:59px;padding:9px}.bar-cell .bar-name{font-size:13px}.footer{flex-direction:column;gap:5px}.board-tip{display:none}}
 @media(prefers-reduced-motion:reduce){.target-dot{animation:none}*{transition:none!important}}
 </style>
 </head>
@@ -32,17 +32,17 @@
 <div class="section-heading"><h2>練習の設定</h2><span class="small-index">01 / SETUP</span></div>
 <div class="field wide"><label for="progression">コード進行</label><select id="progression"></select><div id="customBox" class="custom" hidden><label for="customChords" style="font-size:11px;color:#cad6dc">1小節につき1コード。「|」で区切る</label><textarea id="customChords" placeholder="Dm7 | G7 | Cmaj7 | Cmaj7">Dm7 | G7 | Cmaj7 | Cmaj7</textarea><small>対応例：Am7 / D9 / Gmaj7 / F#m7♭5 / B7sus4</small><button class="apply" id="applyCustom">この進行を適用</button><div class="statusmsg" id="customError" role="alert"></div></div></div>
 <div class="field wide"><label for="bpmRange">テンポ <span class="hint">BPM 40〜240</span></label><div class="tempo-box"><input type="range" id="bpmRange" min="40" max="240" value="100"><input type="number" id="bpmNumber" min="40" max="240" value="100" aria-label="テンポ（BPM）"></div></div>
-<div class="fieldgrid"><div class="field"><label>音符の長さ</label><div class="segmented" role="group" aria-label="音符の長さ"><button class="active" data-sub="4" aria-pressed="true">4分</button><button data-sub="8" aria-pressed="false">8分</button></div></div><div class="field"><label for="range">フレット範囲</label><select id="range"><option value="0,12">0 〜 12</option><option value="0,5">0 〜 5</option><option value="3,8">3 〜 8</option><option value="5,10">5 〜 10</option><option value="7,12">7 〜 12</option><option value="9,15">9 〜 15</option><option value="12,17">12 〜 17</option><option value="0,17">0 〜 17</option><option value="0,24">0 〜 24</option></select></div></div>
+<div class="fieldgrid"><div class="field"><label>音符の長さ</label><div class="segmented" role="group" aria-label="音符の長さ"><button class="active" data-sub="4" aria-pressed="true">4分</button><button data-sub="8" aria-pressed="false">8分</button></div></div><div class="field"><label for="range">フレット範囲</label><select id="range"><option value="0,21">0 〜 21（全指板・自動追従）</option><option value="0,12">0 〜 12</option><option value="0,5">0 〜 5</option><option value="3,8">3 〜 8</option><option value="5,10">5 〜 10</option><option value="7,12">7 〜 12</option><option value="9,15">9 〜 15</option><option value="12,17">12 〜 17</option><option value="0,17">0 〜 17</option><option value="15,21">15 〜 21</option><option value="9,21">9 〜 21</option></select></div></div>
 <div class="field"><label for="modeLabel">練習モード</label><div id="modes" class="mode-grid" role="group" aria-label="練習モード"><button data-mode="up" class="active" aria-pressed="true">基本（上昇）</button><button data-mode="down" aria-pressed="false">逆順（下降）</button><button data-mode="random" aria-pressed="false">ランダム</button><button data-mode="guides" aria-pressed="false">3度・7度</button><button data-mode="voice" aria-pressed="false">ボイスリーディング</button></div></div>
 <div class="field wide"><label>○の中の表示</label><div class="segmented" role="group" aria-label="指板上の表示"><button data-display="degree" class="active" aria-pressed="true">度数（1・♭3・5・♭7）</button><button data-display="name" aria-pressed="false">音名（C・D・E）</button></div></div>
 <div class="switchrow"><label for="metro">メトロノーム音</label><input type="checkbox" class="switch" id="metro" checked></div>
 </aside>
 <main class="main">
 <section class="panel playing" aria-label="再生状況"><div class="meta-row"><span class="overline" id="status">READY TO PRACTICE</span><span class="meta-right" id="barPosition">1 / 4 小節</span></div><div class="now-layout"><div><div class="now-chord" id="nowChord">Dm7</div><div class="now-sub" id="chordTones">D・F・A・C　/　1・♭3・5・♭7</div><div class="root-start" id="rootStart" aria-live="off">開始ルート：—</div></div><div class="next-wrap"><label>NEXT CHORD</label><strong id="nextChord">G7</strong><span id="nextDetail">次の小節</span></div></div><div class="barbeat"><div><div class="beats" id="beats"><span class="beat on">1</span><span class="beat">2</span><span class="beat">3</span><span class="beat">4</span></div><div class="time-label" id="beatText" style="margin-top:7px">4/4 拍子・1拍目</div></div><div class="active-note"><div class="active-prefix">NOW PLAYING</div><div class="active-details" id="activeNote">D <span>/ 1度</span></div></div></div></section>
-<section class="panel fretboard"><div class="fret-top"><div><h2>ギター指板</h2><p>白い○：コードトーン ／ 金色の○：今押さえる1か所</p></div><div class="legend"><span><i></i>コードトーン</span><span><i class="hot"></i>演奏位置</span></div></div><div class="board-scroll" id="boardScroll"><svg id="board" role="img" aria-label="現在のコードのコードトーンを示すギター指板" xmlns="http://www.w3.org/2000/svg"></svg></div><div class="board-footer"><span class="direction">上：1弦（高音E）　／　下：6弦（低音E）</span><span class="board-tip">画面が狭いときは横にスクロールできます →</span></div><div class="phrase" id="phrase"><span class="phrase-title">この小節の順番</span></div></section>
+<section class="panel fretboard"><div class="fret-top"><div><h2>ギター指板</h2><p>白い○：コードトーン ／ 金色の○：今押さえる1か所 ／ 最大21フレット</p></div><div class="legend"><span><i></i>コードトーン</span><span><i class="hot"></i>演奏位置</span></div></div><div class="board-scroll" id="boardScroll"><svg id="board" role="img" aria-label="現在のコードのコードトーンを示すギター指板" xmlns="http://www.w3.org/2000/svg"></svg></div><div class="board-footer"><span class="direction">上：1弦（高音E）　／　下：6弦（低音E）</span><span id="visibleRange" class="range-status" aria-live="off">表示中：0〜9F</span><span class="board-tip">演奏位置に合わせて3フレットずつ滑らかに移動します。手動スクロールも可能です。</span></div><div class="phrase" id="phrase"><span class="phrase-title">この小節の順番</span></div></section>
 <section class="panel transport"><div class="buttons"><button id="play" class="primary" aria-label="練習を開始する">▶ 開始</button><button id="stop" class="secondary">■ 停止</button></div><div class="transport-note"><span id="transportState">開始するとテンポに合わせて自動進行します。</span><br><span class="kbd">Space</span> 開始／一時停止　<span class="kbd">Esc</span> 停止</div></section>
 <section class="panel progress"><div class="progress-head"><h2>コード進行 <span style="color:#90aeb4;font-size:11px;font-weight:500">/ 小節をタップして移動</span></h2><span id="loopCount">LOOP 01</span></div><div class="bar-track" id="barTrack"></div></section>
-<div class="help"><strong>練習のヒント：</strong>ループのたびに先頭コードの開始ルートが低音から1オクターブずつ上がり、最高音の次は最低音に戻ります。「基本」で指の動きを覚えたら、「3度・7度」で着地音を確認し、「ボイスリーディング」でコード間の近い音をつなぐ練習へ。ハイライトは毎回1か所だけです。</div>
+<div class="help"><strong>練習のヒント：</strong>ループのたびに先頭コードの開始ルートが低音から1オクターブずつ上がり、最高音の次は最低音に戻ります。全21フレットを使うときは、指板の表示位置が演奏音に合わせて3フレット刻みで滑らかに移動し、開始ルートが最低音に戻る周回では左端に戻ります。「基本」で指の動きを覚えたら、「3度・7度」で着地音を確認し、「ボイスリーディング」でコード間の近い音をつなぐ練習へ。ハイライトは毎回1か所だけです。</div>
 </main></div>
 <footer class="footer"><span>ChordFlow · Guitar Arpeggio Trainer</span><span>標準チューニング E–A–D–G–B–E / 4拍子 / データ送信なし</span></footer>
 </div>
@@ -99,10 +99,18 @@ function parseChord(raw){
  if(!quality)throw Error('未対応のコード表記：'+raw+'（例：Am7、G7、Cmaj7、D9）');
  return {name:raw.trim(),root,rootPc:PITCH_CLASS[root],tones:quality.tones.map(([offset,degree])=>{const pc=(PITCH_CLASS[root]+offset)%12;return {pc,degree,offset,noteName:spellTone(root,pc,degree)};})};
 }
-const state={bars:[],bpm:100,subdivision:4,mode:'up',display:'degree',range:[0,12],sequence:[],step:0,isPlaying:false,hasPaused:false,loop:0,audio:null,anchor:0,elapsedAtPause:0,metroScheduler:null,nextBeatToSchedule:0,renderedChord:-1,renderedBar:-1,activeKey:null,startRoot:null};
-const preferencesKey='chordflow-prefs-v1';
+const state={bars:[],bpm:100,subdivision:4,mode:'up',display:'degree',range:[0,21],boardMetrics:null,scrollResetPending:false,sequence:[],step:0,isPlaying:false,hasPaused:false,loop:0,audio:null,anchor:0,elapsedAtPause:0,metroScheduler:null,nextBeatToSchedule:0,renderedChord:-1,renderedBar:-1,activeKey:null,startRoot:null};
+const preferencesKey='chordflow-prefs-v2';
 function savePrefs(){try{localStorage.setItem(preferencesKey,JSON.stringify({bpm:state.bpm,subdivision:state.subdivision,mode:state.mode,display:state.display,range:state.range,preset:$('progression').value,custom:$('customChords').value,metro:$('metro').checked}));}catch{}}
-function readPrefs(){try{return JSON.parse(localStorage.getItem(preferencesKey)||'{}')}catch{return {}}}
+function readPrefs(){
+ try{
+  const newPrefs=localStorage.getItem(preferencesKey);
+  const prefs=JSON.parse(newPrefs||localStorage.getItem('chordflow-prefs-v1')||'{}');
+  // v1.1の初期値0〜12のみ0〜21へ移行。テンポなどの設定は引き継ぐ。
+  if(!newPrefs&&Array.isArray(prefs.range)&&prefs.range.join(',')==='0,12')prefs.range=[0,21];
+  return prefs;
+ }catch{return {}}
+}
 function candidatesForChord(chord){const out=[];for(let s=0;s<6;s++)for(let fret=state.range[0];fret<=state.range[1];fret++){
  const midi=STRINGS[s].midi+fret;
  for(const tone of chord.tones)if(midi%12===tone.pc)out.push({s,fret,midi,degree:tone.degree,pc:tone.pc,noteName:tone.noteName,rootPc:chord.rootPc});
@@ -194,12 +202,15 @@ function totalSteps(){return state.sequence.length}
 function stepDuration(){return 60/state.bpm/(state.subdivision===8?2:1)}
 function invalidatePosition(){state.renderedChord=-1;state.renderedBar=-1;state.activeKey=null;}
 function setProgression(list){const parsed=list.map(parseChord);if(!parsed.length)throw Error('1つ以上コードを入力してください。');if(parsed.length>32)throw Error('32小節以内で入力してください。');state.bars=parsed;reset(false);savePrefs();}
-function reset(announce=true){pauseClock();state.step=0;state.loop=0;state.hasPaused=false;state.elapsedAtPause=0;invalidatePosition();buildSequence();render(true);if(announce)$('announcer').textContent='先頭に戻りました';}
+function reset(announce=true){pauseClock();state.step=0;state.loop=0;state.hasPaused=false;state.elapsedAtPause=0;state.scrollResetPending=true;invalidatePosition();buildSequence();render(true);if(announce)$('announcer').textContent='先頭に戻りました';}
 function updateConfig(){reset(false);savePrefs();}
 function renderBoard(chord){
  const board=$('board');board.replaceChildren();const low=state.range[0],high=state.range[1],n=high-low+1;
- const cell=79,left=82,right=19,top=78,bottom=60,row=47,totalW=left+cell*n+right,totalH=top+row*5+bottom;
+ const compact=window.matchMedia('(max-width:600px)').matches;
+ const cell=compact?52:72,left=compact?60:82,right=19,top=78,bottom=71,row=47,totalW=left+cell*n+right,totalH=top+row*5+bottom;
+ state.boardMetrics={low,high,cell,left,totalW,compact};
  board.setAttribute('viewBox',`0 0 ${totalW} ${totalH}`);board.setAttribute('width',totalW);board.setAttribute('height',totalH);
+ board.style.width=totalW+'px';board.style.height=totalH+'px';
  const el=(tag,attrs={},txt)=>{const node=document.createElementNS(NS,tag);for(const [k,v] of Object.entries(attrs))node.setAttribute(k,v);if(txt!==undefined)node.textContent=txt;board.appendChild(node);return node;};
  el('rect',{x:left,y:top-19,width:cell*n,height:row*5+38,rx:12,fill:'#243443',stroke:'#455768','stroke-width':1.2});
  if(low===0){el('rect',{x:left+1,y:top-19,width:cell-1,height:row*5+38,fill:'#182a39'});}
@@ -212,6 +223,8 @@ function renderBoard(chord){
  for(let i=0;i<n;i++){
   const fret=low+i,center=left+i*cell+cell/2;
   el('text',{x:center,y:35,fill:fret===0?'#f1bd7e':'#bdd0d7','font-size':15,'font-weight':700,'text-anchor':'middle'},String(fret));
+  // 上下両側のフレット番号が、スクロール後も同じ指板位置を示す。
+  el('text',{x:center,y:top+row*5+47,fill:fret===0?'#f1bd7e':'#bdd0d7','font-size':15,'font-weight':700,'text-anchor':'middle'},String(fret));
   if([3,5,7,9,12,15,17,19,21,24].includes(fret)&&fret!==0){
    if(fret%12===0){el('circle',{cx:center,cy:top+row*1.5,r:6,fill:'#6b8390',opacity:.25});el('circle',{cx:center,cy:top+row*3.5,r:6,fill:'#6b8390',opacity:.25});}
    else el('circle',{cx:center,cy:top+row*2.5,r:7,fill:'#698492',opacity:.24});
@@ -220,7 +233,7 @@ function renderBoard(chord){
  const stringNames=['E4','B3','G3','D3','A2','E2'];
  for(let s=0;s<6;s++){
   const y=top+s*row;
-  el('text',{x:46,y:y+5,fill:'#a8c0c7','font-size':14,'font-weight':700,'text-anchor':'middle'},stringNames[s]);
+  el('text',{x:compact?30:46,y:y+5,fill:'#a8c0c7','font-size':14,'font-weight':700,'text-anchor':'middle'},stringNames[s]);
   el('line',{x1:left,y1:y,x2:left+cell*n,y2:y,stroke:s<3?'#abc0c6':'#96aab4','stroke-width':1+s*.35,opacity:.6});
  }
  const pool=candidatesForChord(chord);
@@ -232,11 +245,65 @@ function renderBoard(chord){
  }
  state.activeKey=null;
 }
+// 指板そのものは0〜21フレットを保持し、スクロール位置だけを3F単位で移動する。
+// コード変更時にSVGが描き直されても、表示範囲は維持される。
+function updateVisibleRange(){
+ const m=state.boardMetrics,scroll=$('boardScroll');if(!m)return;
+ const start=Math.max(m.low,Math.min(m.high,m.low+Math.floor(Math.max(0,scroll.scrollLeft-m.left)/m.cell)));
+ const end=Math.max(start,Math.min(m.high,m.low+Math.ceil((scroll.scrollLeft+scroll.clientWidth-m.left)/m.cell)-1));
+ $('visibleRange').textContent=`表示中：${start}〜${end}F（全${m.low}〜${m.high}F）`;
+}
+// スクロール指示が遠くても、一度に動かすのは最大3フレット。各段階を短く滑らかに補間する。
+let slideFrame=null,slideGoal=null;
+function cancelSlide(){if(slideFrame!==null)cancelAnimationFrame(slideFrame);slideFrame=null;slideGoal=null;}
+function animateSlide(){
+ const scroll=$('boardScroll'),m=state.boardMetrics;
+ if(!m||slideGoal===null)return;
+ const start=scroll.scrollLeft,delta=slideGoal-start;
+ if(Math.abs(delta)<1){slideGoal=null;slideFrame=null;updateVisibleRange();return;}
+ const next=start+Math.sign(delta)*Math.min(Math.abs(delta),3*m.cell);
+ const duration=Math.max(85,Math.min(190,150*100/state.bpm));
+ const began=performance.now();
+ function frame(time){
+  const ratio=Math.min(1,(time-began)/duration);
+  const eased=ratio*ratio*(3-2*ratio);
+  scroll.scrollLeft=start+(next-start)*eased;
+  if(ratio<1){slideFrame=requestAnimationFrame(frame);}
+  else{slideFrame=null;animateSlide();}
+ }
+ slideFrame=requestAnimationFrame(frame);
+}
+function followCurrentPosition(note,instantReset=false){
+ const scroll=$('boardScroll'),m=state.boardMetrics;if(!m)return;
+ if(instantReset){
+  // 全音域を一周したら、次の最低ルート用に左端へ戻す。
+  cancelSlide();scroll.scrollLeft=0;updateVisibleRange();return;
+ }
+ const maxScroll=Math.max(0,m.totalW-scroll.clientWidth);
+ if(maxScroll<=0){updateVisibleRange();return;}
+ const step=3*m.cell;
+ const x=m.left+(note.fret-m.low+.5)*m.cell;
+ const current=scroll.scrollLeft;
+ const leftMargin=Math.min(m.cell*.9,scroll.clientWidth*.22);
+ const rightMargin=Math.min(m.cell*1.4,scroll.clientWidth*.24);
+ let target=null;
+ if(x>current+scroll.clientWidth-rightMargin){
+  target=Math.ceil((x-scroll.clientWidth+rightMargin)/step)*step;
+ }else if(x<current+leftMargin){
+  target=Math.floor((x-leftMargin)/step)*step;
+ }
+ if(target!==null){
+  target=Math.min(maxScroll,Math.max(0,target));
+  if(Math.abs(target-current)>1){slideGoal=target;if(slideFrame===null)animateSlide();}
+ }
+ updateVisibleRange();
+}
 function lightPosition(note){
- const key=`${note.s}-${note.fret}`;if(key===state.activeKey)return;
+ const key=`${note.s}-${note.fret}`;if(key===state.activeKey){followCurrentPosition(note);return;}
  const board=$('board');const old=board.querySelector('.target-dot');if(old){old.classList.remove('target-dot');const circle=old.querySelector('circle'),t=old.querySelector('text');if(circle){circle.setAttribute('fill','#233b4c');circle.setAttribute('stroke','#b2ced0');circle.setAttribute('stroke-width','1.6');circle.setAttribute('r','20');}if(t)t.setAttribute('fill','#e6eff1');}
  const current=board.querySelector(`[data-key="${key}"]`);if(current){current.classList.add('target-dot');const circle=current.querySelector('circle'),t=current.querySelector('text');circle.setAttribute('fill','#f5b865');circle.setAttribute('stroke','#fff1ca');circle.setAttribute('stroke-width','3');circle.setAttribute('r','22');t.setAttribute('fill','#29231d');board.appendChild(current);}
  state.activeKey=key;
+ followCurrentPosition(note,state.scrollResetPending);state.scrollResetPending=false;
 }
 function renderPhrase(bar){const wrap=$('phrase');wrap.replaceChildren();const label=document.createElement('span');label.className='phrase-title';label.textContent='この小節の順番';wrap.appendChild(label);
  const perBar=state.subdivision===8?8:4;for(let i=0;i<perBar;i++){const note=state.sequence[bar*perBar+i];const e=document.createElement('span');e.className='tone-pill';e.dataset.seqstep=String(bar*perBar+i);e.textContent=state.display==='degree'?note.degree:note.noteName;e.title=`${note.s+1}弦 ${note.fret}フレット`;wrap.appendChild(e);}}
@@ -281,7 +348,7 @@ let rafId=null;function loopFrame(){if(!state.isPlaying){rafId=null;return;}
  if(index!==state.step||loops!==state.loop){
   const crossedLoop=loops!==state.loop;
   state.step=index;state.loop=loops;
-  if(crossedLoop){buildSequence();invalidatePosition();}
+  if(crossedLoop){buildSequence();invalidatePosition();if(state.startRoot.index===0)state.scrollResetPending=true;}
   render(crossedLoop);
  }
  rafId=requestAnimationFrame(loopFrame);
@@ -299,8 +366,8 @@ function jumpToBar(bar){const perBar=state.subdivision===8?8:4;const offset=bar*
  invalidatePosition();render(true);}
 function showCustom(yes){$('customBox').hidden=!yes;}
 function initialise(){const sel=$('progression');PRESETS.forEach(p=>{const o=document.createElement('option');o.value=p.id;o.textContent=p.label;sel.appendChild(o);});
- const prefs=readPrefs();state.bpm=Number.isFinite(+prefs.bpm)?Math.max(40,Math.min(240,Math.round(+prefs.bpm))):100;state.subdivision=prefs.subdivision===8?8:4;state.mode=['up','down','random','guides','voice'].includes(prefs.mode)?prefs.mode:'up';state.display=prefs.display==='name'?'name':'degree';state.range=Array.isArray(prefs.range)&&prefs.range.length===2?prefs.range:[0,12];
- if(![...$('range').options].some(o=>o.value===state.range.join(',')))state.range=[0,12];
+ const prefs=readPrefs();state.bpm=Number.isFinite(+prefs.bpm)?Math.max(40,Math.min(240,Math.round(+prefs.bpm))):100;state.subdivision=prefs.subdivision===8?8:4;state.mode=['up','down','random','guides','voice'].includes(prefs.mode)?prefs.mode:'up';state.display=prefs.display==='name'?'name':'degree';state.range=Array.isArray(prefs.range)&&prefs.range.length===2?prefs.range:[0,21];
+ if(![...$('range').options].some(o=>o.value===state.range.join(',')))state.range=[0,21];
  $('bpmRange').value=$('bpmNumber').value=state.bpm;$('range').value=state.range.join(',');$('metro').checked=prefs.metro!==false;
  if(prefs.custom)$('customChords').value=prefs.custom;
  for(const btn of document.querySelectorAll('[data-sub]')){const yes=Number(btn.dataset.sub)===state.subdivision;btn.classList.toggle('active',yes);btn.setAttribute('aria-pressed',String(yes));}
@@ -317,6 +384,17 @@ function initialise(){const sel=$('progression');PRESETS.forEach(p=>{const o=doc
  for(const btn of document.querySelectorAll('[data-mode]'))btn.addEventListener('click',()=>{state.mode=btn.dataset.mode;for(const b of document.querySelectorAll('[data-mode]')){const yes=b===btn;b.classList.toggle('active',yes);b.setAttribute('aria-pressed',String(yes));}updateConfig();});
  for(const btn of document.querySelectorAll('[data-display]'))btn.addEventListener('click',()=>{state.display=btn.dataset.display;for(const b of document.querySelectorAll('[data-display]')){const yes=b===btn;b.classList.toggle('active',yes);b.setAttribute('aria-pressed',String(yes));}invalidatePosition();render(true);savePrefs();});
  $('range').addEventListener('change',e=>{state.range=e.target.value.split(',').map(Number);updateConfig();});
+ $('boardScroll').addEventListener('scroll',updateVisibleRange,{passive:true});
+ $('boardScroll').addEventListener('wheel',cancelSlide,{passive:true});
+ $('boardScroll').addEventListener('pointerdown',cancelSlide,{passive:true});
+ window.addEventListener('resize',()=>{
+  const m=state.boardMetrics;
+  if(m&&m.compact!==window.matchMedia('(max-width:600px)').matches){
+   cancelSlide();invalidatePosition();render(true);
+  }else{
+   updateVisibleRange();if(state.sequence.length)followCurrentPosition(stepInfo(state.step));
+  }
+ },{passive:true});
  $('metro').addEventListener('change',()=>{if(state.isPlaying&&$('metro').checked){state.nextBeatToSchedule=Math.max(0,Math.ceil((state.audio.currentTime-state.anchor)/(60/state.bpm)));scheduleClicks();}savePrefs();});
  $('play').addEventListener('click',play);$('stop').addEventListener('click',()=>reset());
  document.addEventListener('keydown',e=>{if(['INPUT','TEXTAREA','SELECT'].includes(document.activeElement?.tagName)||e.ctrlKey||e.metaKey||e.altKey)return;if(e.code==='Space'){e.preventDefault();play();}else if(e.code==='Escape'){e.preventDefault();reset();}});
