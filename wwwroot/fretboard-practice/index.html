@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101a24">
+<title>Fretboard Practice</title>
+<style>
+:root{color-scheme:dark;--bg:#101a24;--panel:#172635;--sub:#11202c;--line:#35495a;--text:#e8eef3;--muted:#a9b9c7;--amber:#f3bf72;--board:#28373e;--white:#e3e8ec;--ink:#15232c;--error:#ffb0ae}
+*{box-sizing:border-box}html{min-width:300px}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 system-ui,-apple-system,"Segoe UI","Noto Sans JP",sans-serif;min-height:100vh}button,input,select,textarea{font:inherit}button,select,input,textarea{border:1px solid var(--line);border-radius:7px;background:var(--sub);color:var(--text);padding:9px 11px;min-width:0}button{cursor:pointer;font-weight:600;white-space:nowrap}button:hover:not(:disabled){border-color:#7592a9;background:#223b4e}button:disabled{cursor:not-allowed;opacity:.45}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--amber);outline-offset:2px}input,textarea,select{width:100%}input[type=checkbox]{width:auto;accent-color:var(--amber)}input[type=range]{padding:0;accent-color:var(--amber);width:100%;min-width:75px}input[type=number]{font-variant-numeric:tabular-nums}label{display:flex;flex-direction:column;gap:5px;color:var(--muted);font-size:12px;min-width:0}a{color:var(--amber)}[hidden]{display:none!important}h1,h2,p{margin:0}main{width:min(1500px,100%);margin:auto;padding:clamp(12px,2.4vw,30px);display:grid;gap:15px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:clamp(12px,1.7vw,20px);min-width:0}header{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}h1{font-size:clamp(25px,3vw,34px);font-weight:650;letter-spacing:-.045em;line-height:1.1}header p{font-size:12px;color:var(--muted);margin-top:7px}.version{font-size:11px;color:var(--muted);white-space:nowrap}.toolbar{display:flex;align-items:flex-end;gap:9px;flex-wrap:wrap}.progression-select{flex:2 1 220px}.tempo{flex:1 1 200px}.tempo-row{display:flex;gap:8px;align-items:center;height:41px}.tempo-row input[type=number]{width:69px;flex:none;padding:8px 5px;color:var(--amber);font-weight:650}.tempo-row span{font-size:12px;color:var(--muted);white-space:nowrap}.controls{display:flex;gap:7px;flex-wrap:wrap;align-items:center}.primary{background:var(--amber);color:#211a0e;border-color:var(--amber);font-weight:700}.primary:hover:not(:disabled){background:#f9d194;border-color:#f9d194}.transport{min-width:104px}.small-button{padding:9px;min-width:41px}.check{flex-direction:row;align-items:center;gap:6px;font-size:13px;color:var(--text);min-height:41px;white-space:nowrap}.timeline{display:flex;gap:7px;margin-top:15px;overflow-x:auto;padding:2px 1px 7px;scrollbar-color:#4b6577 transparent;scroll-snap-type:x proximity}.bar{flex:1 0 min(230px,95%);min-width:126px;max-width:265px;border:1px solid var(--line);border-radius:8px;background:var(--sub);display:flex;flex-direction:column;gap:7px;padding:8px;scroll-snap-align:start}.bar-number{color:var(--muted);font-size:11px;display:flex;justify-content:space-between;gap:6px}.bar.current-bar{border-color:#9c804f}.bar-chords{display:flex;flex:1;gap:4px;min-width:0}.chord{flex:1 0 0;min-width:0;background:transparent;border:1px solid transparent;padding:6px 5px;text-align:left;display:flex;flex-direction:column;justify-content:center;gap:4px;overflow:hidden}.chord .symbol{font-weight:650;font-size:clamp(15px,1.8vw,23px);letter-spacing:-.035em;line-height:1.15;white-space:normal;overflow-wrap:anywhere}.chord small{font-size:10px;color:var(--muted);font-weight:400}.chord.active{background:#3e3527;border-color:var(--amber);color:var(--amber)}.chord.active small{color:#f0cd98}.active-bar-meter{display:flex;gap:3px;height:3px}.active-bar-meter i{background:#3b4d5b;border-radius:2px;flex:1}.active-bar-meter i.past{background:#d4a666}.main-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:17px}.now{min-width:0;flex:1 1 175px}.eyebrow{font-size:12px;color:var(--muted)}.current-symbol{font-size:clamp(34px,5vw,53px);font-weight:700;color:var(--amber);letter-spacing:-.055em;line-height:1.08;margin:5px 0;overflow-wrap:anywhere}.tone-line{color:var(--text);font-size:13px;max-width:100%;overflow-wrap:anywhere}.scale-line{font-size:12px;color:var(--muted);margin-top:5px}.board-controls{display:flex;flex-wrap:wrap;align-items:flex-end;gap:9px}.display-control{min-width:180px}.segmented{display:flex;border:1px solid var(--line);border-radius:8px;padding:2px;background:var(--sub);gap:2px;min-height:41px}.segmented button{border:none;background:none;border-radius:5px;min-width:60px;font-size:12px;color:var(--muted);padding:7px 10px}.segmented button[aria-pressed=true]{background:#374e60;color:#fff}.beats-wrap{flex:0 0 auto}.beats{display:flex;gap:5px;margin-top:5px}.beat{width:31px;height:32px;border:1px solid var(--line);border-radius:5px;display:grid;place-items:center;color:var(--muted);background:var(--sub);font-variant-numeric:tabular-nums}.beat.active{background:var(--amber);color:#201a10;border-color:var(--amber);font-weight:700}.board-heading{display:flex;justify-content:space-between;align-items:center;margin:0 0 9px;gap:10px;font-size:13px;font-weight:600}.board-heading span:last-child{font-size:11px;font-weight:400;color:var(--muted)}.fretboard{display:grid;grid-template-columns:42px repeat(var(--fret-count), minmax(0,1fr));background:var(--board);border:1px solid #677782;border-radius:7px;overflow:hidden;isolation:isolate}.fret-label,.string-label{display:grid;place-items:center;color:#c6d1d8;background:#1a2831;font-weight:550;font-variant-numeric:tabular-nums}.fret-label{height:25px;font-size:11px}.fret-label.inlay-number{font-weight:750;color:#f1e3cc}.string-label{font-size:11px;line-height:1.1;text-align:center;min-height:45px;white-space:nowrap}.fret-cell{height:45px;position:relative;display:grid;place-items:center;min-width:0;border-right:1px solid #667981;background:linear-gradient(90deg,#ffffff03,#00000008)}.fret-cell.inlay{background:#b0c1c10b}.fret-cell.open{background:#18262d;border-right:3px solid #d3bb88}.fret-cell::before{content:"";position:absolute;left:0;right:0;top:50%;height:var(--string-thickness,1px);background:#b1bec3;opacity:.78}.fret-cell:last-child{border-right:none}.note-dot{z-index:1;position:relative;width:min(31px,90%);aspect-ratio:1;border-radius:50%;background:var(--white);color:var(--ink);display:grid;place-items:center;font-size:12px;font-weight:750;line-height:1;border:1px solid #f9fcff50;white-space:nowrap}.note-dot.root{background:var(--amber);border-color:#ffe2ac}.fretboard-compact{display:none}.legend{display:flex;gap:18px;flex-wrap:wrap;align-items:center;margin-top:13px;font-size:12px;color:#bbc9d5}.legend-item{display:flex;align-items:center;gap:7px}.swatch{width:13px;height:13px;border-radius:50%;background:var(--white)}.swatch.root{background:var(--amber)}.editor{display:grid;gap:12px}.editor-heading{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.editor-heading h2{font-size:16px}.editor-actions{display:flex;gap:7px;flex-wrap:wrap}.editor-fields{display:grid;grid-template-columns:minmax(160px,1fr) minmax(0,2.8fr);gap:10px;align-items:start}.editor-fields textarea{resize:vertical;min-height:81px;line-height:1.55;white-space:pre-wrap}.help{font-size:12px;color:var(--muted);line-height:1.65}.help code{font-family:inherit;color:#d9e4eb;font-weight:600}.message{font-size:12px;min-height:18px;color:var(--muted);overflow-wrap:anywhere}.message.error{color:var(--error)}.message.ok{color:#c2e9d4}.bottom{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;color:var(--muted);font-size:11px}.support-list{font-size:11px;line-height:1.6;color:var(--muted);margin-top:4px}.danger{color:#ffb4af}.data-warning{color:var(--error);font-size:11px}.status-text{font-size:12px;color:var(--muted);min-height:18px}.small-screen-hint{display:none}
+@media(max-width:920px){.fretboard-full{display:none}.fretboard-compact{display:grid;gap:10px}.small-screen-hint{display:inline}.wide-screen-hint{display:none}.fretboard{grid-template-columns:36px repeat(var(--fret-count),minmax(0,1fr))}.fret-cell,.string-label{height:39px;min-height:39px}.bar{flex:0 0 180px}.note-dot{width:min(28px,86%)}}
+@media(max-width:540px){main{gap:10px;padding:10px}.panel{padding:11px}.progression-select{flex:1 1 100%}.tempo{flex:1 1 150px}.toolbar{gap:8px}.timeline{margin-top:10px}.bar{flex:0 0 134px;min-width:112px}.bar-chords{gap:1px}.chord{padding:5px 3px}.chord small{font-size:9px}.chord .symbol{font-size:16px}.main-head{align-items:flex-start;margin-bottom:12px;gap:12px}.now{flex:1 1 140px}.beats-wrap{order:1}.board-controls{width:100%;order:2;gap:8px}.display-control{flex:1 1 180px}.fretboard{grid-template-columns:27px repeat(var(--fret-count),minmax(0,1fr))}.fret-cell,.string-label{height:34px;min-height:34px}.fret-label{height:19px;font-size:10px}.string-label{font-size:10px}.note-dot{width:min(25px,95%);font-size:10px}.editor-fields{grid-template-columns:1fr}.check{min-height:34px}.editor-actions button{padding:8px 10px}.board-heading{margin:0 0 6px}.legend{gap:12px}.version{display:none}}
+@media(max-width:365px){.fretboard{grid-template-columns:23px repeat(var(--fret-count),minmax(0,1fr))}.note-dot{font-size:9px}.fret-label{font-size:9px}.bar{flex-basis:113px}.display-control{min-width:145px}}
+.tone-line{display:flex;flex-wrap:wrap;gap:3px 10px}.tone-line span{white-space:nowrap}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<main>
+ <header><div><h1>Fretboard Practice</h1><p>コード進行に合わせて、自由にアルペジオを練習する。</p></div><span class="version">6弦・標準チューニング　v1.0</span></header>
+ <section class="panel" aria-label="練習設定">
+  <div class="toolbar">
+   <label class="progression-select">コード進行<select id="progression"></select></label>
+   <button id="newProgression" type="button">＋ 追加</button><button id="editProgression" type="button">編集</button>
+   <label class="tempo">テンポ<div class="tempo-row"><input id="tempoRange" type="range" min="40" max="240" value="85" aria-label="テンポ"><input id="tempoNumber" type="number" min="40" max="240" step="1" value="85" aria-label="BPM"><span>BPM</span></div></label>
+   <div class="controls"><label class="check"><input id="metronome" type="checkbox" checked> メトロノーム</label><button class="small-button" id="rewind" type="button" aria-label="先頭へ" title="先頭へ">⏮</button><button class="primary transport" id="play" type="button">▶ スタート</button></div>
+  </div>
+  <div class="timeline" id="timeline" aria-label="各小節のコード進行"></div>
+  <p id="transportStatus" class="status-text" role="status">停止中　·　コードをクリックして練習位置を選択</p>
+ </section>
+ <section class="panel" aria-label="フレットボード">
+  <div class="main-head">
+   <div class="now"><div class="eyebrow">現在のコード</div><h2 class="current-symbol" id="currentChord">Dm7</h2><div class="tone-line" id="currentTones"></div><div class="scale-line" id="currentScale"></div></div>
+   <div class="beats-wrap"><div class="eyebrow" id="measureStatus">1小節目 · 4/4</div><div class="beats" id="beats" aria-label="現在の拍"></div></div>
+   <div class="board-controls">
+    <label class="display-control">指板表示<select id="display"><option value="9">コードトーン＋9th</option><option value="chord">コードトーンのみ</option><option value="tensions">コードトーン＋9・11・13th</option><option value="scale">スケール</option></select></label>
+    <div><div class="eyebrow" style="margin-bottom:5px">丸の表示</div><div class="segmented" aria-label="音名と度数の切り替え"><button id="degreeMode" type="button" aria-pressed="true">度数</button><button id="noteMode" type="button" aria-pressed="false">音名</button></div></div>
+   </div>
+  </div>
+  <div class="board-heading"><span>フレットボード</span><span>0–21F　<span class="wide-screen-hint">全表示</span><span class="small-screen-hint">2段表示</span></span></div>
+  <div class="fretboard-full" id="fullBoard"></div><div class="fretboard-compact" id="compactBoard"></div>
+  <div class="legend"><span class="legend-item"><i class="swatch root"></i>ルート</span><span class="legend-item"><i class="swatch"></i>その他の表示音</span><span class="legend-item" id="theoryLegend"></span></div>
+ </section>
+ <section id="editor" class="panel editor" hidden aria-label="コード進行の追加と編集">
+  <div class="editor-heading"><h2 id="editorTitle">コード進行を追加</h2><div class="editor-actions"><button id="deleteProgression" type="button" class="danger" hidden>削除</button><button id="cancelEdit" type="button">閉じる</button><button class="primary" id="saveProgression" type="button">保存</button></div></div>
+  <div class="editor-fields"><label>進行名<input id="progressionName" placeholder="例：My Jazz Funk" maxlength="80"></label><label>コード進行<textarea id="progressionSource" rows="3" placeholder="| Am7 | D7 | Gmaj7 | Cmaj7 |" spellcheck="false"></textarea></label></div>
+  <div class="help"><code>| Dm7 | G7 | Cmaj7 | Cmaj7 |</code>　縦線「|」または改行で小節を区切ります。<br><code>| Dm7 G7 | Cmaj7 |</code>　1小節に2コードなら2拍ずつ、4コードなら1拍ずつ。<br><code>| Dm7:1 G7:3 |</code>　「:拍数」で4拍内の配分を指定できます。</div>
+  <div class="support-list">対応例：C、Cm、Cmaj7、Cm7、C7、C6、Cdim7、Cm7♭5、C7sus4、C9、C13、C7♭9、C7alt、Cmaj7♯11、C/E</div>
+  <p id="editorMessage" class="message" role="status"></p>
+ </section>
+ <div class="bottom"><span>4/4拍子・繰り返し再生　　進行と設定は使用中のブラウザに保存</span><span id="storageWarning" class="data-warning" hidden>このブラウザでは保存できません。</span></div>
+</main>
+<script>
+"use strict";
+// THEORY START: pitch classes, explicit chord symbols and suggested scales.
+const LETTERS=['C','D','E','F','G','A','B'];
+const NATURAL=[0,2,4,5,7,9,11];
+const TUNING=[4,11,7,2,9,4];
+const STRINGS=['1 E','2 B','3 G','4 D','5 A','6 E'];
+const DEGREE_BASE={1:0,2:2,3:4,4:5,5:7,6:9,7:11,9:2,11:5,13:9};
+const mod=(n,m=12)=>((n%m)+m)%m;
+const tone=(degree,alter=0)=>({degree,alter,pc:mod(DEGREE_BASE[degree]+alter)});
+const toneLabel=t=>`${t.alter<0?'♭'.repeat(-t.alter):'♯'.repeat(t.alter)}${t.degree}`;
+const noteRoot=(letter,acc='')=>({letter,pc:mod(NATURAL[LETTERS.indexOf(letter)]+(acc==='#'?1:acc==='b'?-1:0)),text:letter+(acc==='#'?'♯':acc==='b'?'♭':'')});
+function noteName(root,t){const i=mod(LETTERS.indexOf(root.letter)+(t.degree-1),7),target=mod(root.pc+t.pc),acc=mod(target-NATURAL[i]+6)-6;return LETTERS[i]+(acc<0?'♭'.repeat(-acc):'♯'.repeat(acc));}
+const SCALE_DEFS={
+ ionian:{title:'メジャー（アイオニアン）',tones:[tone(1),tone(9),tone(3),tone(11),tone(5),tone(13),tone(7)]},
+ lydian:{title:'リディアン',tones:[tone(1),tone(9),tone(3),tone(11,1),tone(5),tone(13),tone(7)]},
+ dorian:{title:'ドリアン',tones:[tone(1),tone(9),tone(3,-1),tone(11),tone(5),tone(13),tone(7,-1)]},
+ aeolian:{title:'ナチュラルマイナー',tones:[tone(1),tone(9),tone(3,-1),tone(11),tone(5),tone(13,-1),tone(7,-1)]},
+ mixolydian:{title:'ミクソリディアン',tones:[tone(1),tone(9),tone(3),tone(11),tone(5),tone(13),tone(7,-1)]},
+ lydianDominant:{title:'リディアン♭7',tones:[tone(1),tone(9),tone(3),tone(11,1),tone(5),tone(13),tone(7,-1)]},
+ harmonicMinor5:{title:'ハーモニックマイナー P5th ビロウ',tones:[tone(1),tone(9,-1),tone(3),tone(11),tone(5),tone(13,-1),tone(7,-1)]},
+ melodicMinor:{title:'メロディックマイナー',tones:[tone(1),tone(9),tone(3,-1),tone(11),tone(5),tone(13),tone(7)]},
+ locrian2:{title:'ロクリアン♮2',tones:[tone(1),tone(9),tone(3,-1),tone(11),tone(5,-1),tone(13,-1),tone(7,-1)]},
+ wholeHalf:{title:'ディミニッシュ（全音・半音）',tones:[tone(1),tone(9),tone(3,-1),tone(11),tone(5,-1),tone(13,-1),tone(7,-2),tone(7)]},
+ halfWhole:{title:'コンディミ（半音・全音）',tones:[tone(1),tone(9,-1),tone(9,1),tone(3),tone(11,1),tone(5),tone(13),tone(7,-1)]},
+ wholeTone:{title:'ホールトーン',tones:[tone(1),tone(9),tone(3),tone(11,1),tone(5,1),tone(7,-1)]},
+ altered:{title:'オルタード',tones:[tone(1),tone(9,-1),tone(9,1),tone(3),tone(5,-1),tone(13,-1),tone(7,-1)]}
+};
+const Q={
+ '':{shape:'major',t:[tone(1),tone(3),tone(5)]},maj:{shape:'major',t:[tone(1),tone(3),tone(5)]},
+ m:{shape:'minor',t:[tone(1),tone(3,-1),tone(5)]},
+ '5':{shape:'major',t:[tone(1),tone(5)]},
+ dim:{shape:'dim',t:[tone(1),tone(3,-1),tone(5,-1)]},dim7:{shape:'dim',t:[tone(1),tone(3,-1),tone(5,-1),tone(7,-2)]},
+ aug:{shape:'aug',t:[tone(1),tone(3),tone(5,1)]},
+ sus2:{shape:'sus',t:[tone(1),tone(2),tone(5)]},sus4:{shape:'sus',t:[tone(1),tone(4),tone(5)]},
+ '6':{shape:'major',t:[tone(1),tone(3),tone(5),tone(6)]},m6:{shape:'minor',t:[tone(1),tone(3,-1),tone(5),tone(6)]},
+ '6/9':{shape:'major',t:[tone(1),tone(3),tone(5),tone(6),tone(9)]},'m6/9':{shape:'minor',t:[tone(1),tone(3,-1),tone(5),tone(6),tone(9)]},
+ m7b5:{shape:'halfDim',t:[tone(1),tone(3,-1),tone(5,-1),tone(7,-1)]}
+};
+function qualitySpec(q){if(Object.hasOwn(Q,q))return {shape:Q[q].shape,t:[...Q[q].t]};const m=q.match(/^(mmaj|maj|m)?(7|9|11|13)(sus2|sus4)?$/);if(!m)return null;let kind=m[1]||'',n=Number(m[2]),sus=m[3],shape=kind==='mmaj'?'minorMajor':kind==='maj'?'major':kind==='m'?'minor':'dominant';let t=[tone(1),tone(sus==='sus2'?2:sus==='sus4'?4:3,(kind==='m'||kind==='mmaj')&&!sus?-1:0),tone(5),tone(7,kind==='m'||kind===''?-1:0)];if(n>=9)t.push(tone(9));if(n===11||n===13&&kind==='m')t.push(tone(11));if(n===13)t.push(tone(13));return {shape,t};}
+function normalizeSuffix(raw){return raw.replace(/[♭♯]/g,m=>m==='♭'?'b':'#').replace(/[Δ△]$/g,'maj7').replace(/[Δ△]/g,'maj').replace(/ø7?/g,'m7b5').replace(/[°º]7/g,'dim7').replace(/[°º]/g,'dim').replace(/^M(?=\d|$)/,'maj').replace(/^-(?=\d|$)/,'m').replace(/^\+/,'aug').replace(/\+(?=5|9|11|13)/g,'#').replace(/-(?=5|9|11|13)/g,'b').replace(/minor/gi,'m').replace(/major/gi,'maj').replace(/min(?=\d|$)/gi,'m').replace(/\(([^()]*)\)/g,'$1').replace(/,/g,'').toLowerCase();}
+function uniquePc(tones){const map=new Map();for(const t of tones){if(!map.has(t.pc))map.set(t.pc,t);}return [...map.values()].sort((a,b)=>a.degree-b.degree||a.alter-b.alter);}
+function parseChord(raw){
+ let text=String(raw).trim().replace(/[♭♯]/g,m=>m==='♭'?'b':'#');
+ const m=text.match(/^([A-Ga-g])([#b]?)(.*)$/);if(!m)throw Error(`「${raw}」はコード名として認識できません。`);
+ const root=noteRoot(m[1].toUpperCase(),m[2]);let suffix=m[3],bass=null;const slash=suffix.match(/\/([A-Ga-g])([#b]?)$/);if(slash){bass=noteRoot(slash[1].toUpperCase(),slash[2]);suffix=suffix.slice(0,-slash[0].length);}
+ suffix=normalizeSuffix(suffix);
+ const baseMatch=suffix.match(/^(?:m7b5|m6\/9|6\/9|mmaj(?:13|11|9|7)|maj(?:13|11|9|7)|m(?:13|11|9|7|6)|(?:13|11|9|7)sus[24]|dim7|dim|aug|sus[24]|maj|m|13|11|9|7|6|5)?/);
+ let base=baseMatch[0],rest=suffix.slice(base.length),spec=qualitySpec(base);if(!spec)throw Error(`「${raw}」のコード形式に対応していません。`);
+ let tones=[...spec.t],shape=spec.shape,altered=false;const explicit=new Set(tones.filter(t=>t.degree===9||t.degree===11||t.degree===13).map(t=>t.degree));
+ function remove(d){tones=tones.filter(t=>t.degree!==d);}
+ function add(t){if(!tones.some(v=>v.degree===t.degree&&v.alter===t.alter))tones.push(t);}
+ while(rest){
+  if(rest.startsWith('alt')){if(shape!=='dominant')throw Error(`「${raw}」のaltはドミナント7系で指定してください。`);altered=true;remove(5);remove(9);remove(11);remove(13);for(const t of [tone(9,-1),tone(9,1),tone(5,-1),tone(5,1)])add(t);explicit.add(9);rest=rest.slice(3);continue;}
+  let x=rest.match(/^(add|omit|no)(13|11|9|7|6|5|4|3|2)/);if(x){const d=Number(x[2]);if(x[1]==='add'){add(tone(d));if([9,11,13].includes(d))explicit.add(d);}else remove(d);rest=rest.slice(x[0].length);continue;}
+  x=rest.match(/^([b#])(13|11|9|7|6|5|4|3|2)/);if(x){const d=Number(x[2]),a=x[1]==='b'?-1:1;tones=tones.filter(t=>t.degree!==d||t.alter!==0);add(tone(d,a));if([9,11,13].includes(d))explicit.add(d);rest=rest.slice(x[0].length);continue;}
+  x=rest.match(/^sus([24])/);if(x){remove(3);add(tone(Number(x[1])));rest=rest.slice(x[0].length);continue;}
+  // Caug7 / Cm7+5 (the latter is converted below if explicitly typed as #5).
+  x=rest.match(/^7/);if(x&&shape==='aug'){add(tone(7,-1));rest=rest.slice(1);continue;}
+  throw Error(`「${raw}」の「${rest}」には対応していません。`);
+ }
+ if(!tones.some(t=>t.degree===1))add(tone(1));
+ const has=(d,a)=>tones.some(t=>t.degree===d&&t.alter===a);
+ let scale=shape==='minor'?'dorian':shape==='minorMajor'?'melodicMinor':shape==='dominant'?'mixolydian':shape==='halfDim'?'locrian2':shape==='dim'?'wholeHalf':shape==='aug'?'wholeTone':'ionian';
+ if(shape==='major'&&has(11,1))scale='lydian';
+ if(shape==='dominant'){if(altered||has(9,1)&&has(5,1)||has(9,-1)&&has(13,-1)&&has(5,-1))scale='altered';else if(has(9,1))scale='halfWhole';else if(has(9,-1))scale='harmonicMinor5';else if(has(11,1))scale='lydianDominant';else if(has(5,1)||has(5,-1))scale='wholeTone';}
+ const displaySymbol=root.text+(suffix?m[3].slice(0,slash?-slash[0].length:undefined).replace(/b(?=\d)/g,'♭').replace(/#(?=\d)/g,'♯'):'')+(bass?'/'+bass.text:'');
+ return {root,bass,name:displaySymbol,tones:uniquePc(tones),scale,explicit:[...explicit]};
+}
+function displayedTones(chord,display){const ct=chord.tones;const scale=SCALE_DEFS[chord.scale].tones;if(display==='chord')return ct;if(display==='scale')return uniquePc([...ct,...scale]);const ds=display==='9'?[9]:[9,11,13];let extra=[];for(const d of ds){if(chord.explicit.includes(d)||ct.some(t=>t.degree===d))continue;const candidates=scale.filter(t=>t.degree===d);extra.push(...candidates);}return uniquePc([...ct,...extra]);}
+function parseProgression(source){
+ const raw=String(source).trim();if(!raw)throw Error('コード進行を入力してください。');
+ // Arrows, vertical bars and newlines are measure separators. Whitespace separates chords inside a measure.
+ const pieces=raw.replace(/→|->|｜/g,'|').split(/[|\n\r]+/).map(v=>v.trim()).filter(Boolean);
+ if(!pieces.length||pieces.length>128)throw Error('小節数は1〜128小節にしてください。');
+ const bars=[];let absolute=0;
+ for(let b=0;b<pieces.length;b++){
+  const entries=pieces[b].split(/\s+/).filter(Boolean);if(entries.length>4)throw Error(`${b+1}小節目：1小節は最大4コードです。`);
+  const parsed=entries.map(v=>{const m=v.match(/^(.*?)(?::(\d+))?$/);if(!m||!m[1])throw Error(`${b+1}小節目：コード名がありません。`);let beats=m[2]===undefined?null:Number(m[2]);if(beats!==null&&(!Number.isInteger(beats)||beats<1||beats>4))throw Error(`${b+1}小節目：拍数は1〜4です。`);return {chord:parseChord(m[1]),beats};});
+  const specified=parsed.reduce((a,v)=>a+(v.beats||0),0),unset=parsed.filter(v=>v.beats===null).length,remaining=4-specified;
+  if(unset?(remaining<unset||remaining%unset!==0):(remaining!==0))throw Error(`${b+1}小節目：4拍になるよう「コード:拍数」を指定してください。`);
+  let beat=0;const segments=parsed.map((v,i)=>{const count=v.beats===null?remaining/unset:v.beats;const item={chord:v.chord,beats:count,startBeat:absolute+beat,bar:b,index:i};beat+=count;return item;});
+  bars.push({index:b,segments});absolute+=4;
+ }
+ return {bars,segments:bars.flatMap(b=>b.segments),totalBeats:absolute};
+}
+// THEORY END
+const PRESETS=[
+ {id:'p251',name:'Ⅱ–Ⅴ–Ⅰ（C Major）',source:'| Dm7 | G7 | Cmaj7 | Cmaj7 |'},
+ {id:'p251m',name:'Ⅱ–Ⅴ–Ⅰ（A Minor）',source:'| Bm7b5 | E7b9 | Am7 | Am7 |'},
+ {id:'p1625',name:'Ⅰ–Ⅵ–Ⅱ–Ⅴ（C Major）',source:'| Cmaj7 | Am7 | Dm7 | G7 |'},
+ {id:'pjazzfunk',name:'Jazz Funk（練習用）',source:'| Am7 | D7 | Gmaj7 | Cmaj7 |'},
+ {id:'pblues',name:'12小節ブルース（A）',source:'| A7 | D7 | A7 | A7 | D7 | D7 | A7 | A7 | E7 | D7 | A7 | E7 |'},
+ {id:'p2chords',name:'Ⅱ–Ⅴ（2拍ずつ）',source:'| Dm7 G7 | Cmaj7 | Am7 D7 | Gmaj7 |'},
+ {id:'pvamp',name:'ワンコード（Dm7）',source:'| Dm7 |'}
+];
+const $=id=>document.getElementById(id),STORE='FretboardPractice.v1';
+let saved={custom:[],prefs:{}};let storageOk=true;
+try{const raw=localStorage.getItem(STORE);if(raw){const v=JSON.parse(raw);if(v&&Array.isArray(v.custom)){saved.custom=v.custom.filter(x=>x&&typeof x.id==='string'&&x.id.startsWith('u-')&&typeof x.name==='string'&&typeof x.source==='string').filter(x=>{try{parseProgression(x.source);return true;}catch{return false;}});saved.prefs=v.prefs&&typeof v.prefs==='object'?v.prefs:{};}}}catch(e){storageOk=false;}
+const prefs=saved.prefs||{};
+let state={progressionId:[...PRESETS,...saved.custom].some(x=>x.id===prefs.progressionId)?prefs.progressionId:'p251',bpm:clampBpm(prefs.bpm??85),display:['chord','9','tensions','scale'].includes(prefs.display)?prefs.display:'9',label:prefs.label==='note'?'note':'degree',metronome:prefs.metronome!==false,beat:0,running:false,loopCount:1};
+let progression=null,editingId=null,timer=null,nextDeadline=0,audioContext=null,lastSegmentKey='',playToken=0;
+function clampBpm(n){const v=Number(n);return Number.isFinite(v)?Math.max(40,Math.min(240,Math.round(v))):85;}
+function persist(){try{localStorage.setItem(STORE,JSON.stringify({custom:saved.custom,prefs:{progressionId:state.progressionId,bpm:state.bpm,display:state.display,label:state.label,metronome:state.metronome}}));storageOk=true;}catch(e){storageOk=false;}$('storageWarning').hidden=storageOk;return storageOk;}
+const options=()=>[...PRESETS,...saved.custom];
+const selected=()=>options().find(x=>x.id===state.progressionId)||PRESETS[0];
+function selectOptions(){const select=$('progression');select.replaceChildren();const p=document.createElement('optgroup');p.label='基本の練習';for(const v of PRESETS){const o=document.createElement('option');o.value=v.id;o.textContent=v.name;p.append(o);}select.append(p);if(saved.custom.length){const g=document.createElement('optgroup');g.label='マイ進行';for(const v of saved.custom){const o=document.createElement('option');o.value=v.id;o.textContent=v.name;g.append(o);}select.append(g);}select.value=state.progressionId;}
+function currentSegment(){return progression.segments.find(s=>state.beat>=s.startBeat&&state.beat<s.startBeat+s.beats)||progression.segments[0];}
+function setupProgression(id,reset=true){stop(false);state.progressionId=id;progression=parseProgression(selected().source);if(reset){state.beat=0;state.loopCount=1;}state.beat=mod(state.beat,progression.totalBeats);lastSegmentKey='';selectOptions();buildTimeline();render(true);persist();}
+function el(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e;}
+function buildTimeline(){const row=$('timeline');row.replaceChildren();for(const bar of progression.bars){const box=el('div','bar');box.dataset.bar=String(bar.index);const top=el('div','bar-number');top.append(el('span','',`${bar.index+1}小節目`),el('span','','4拍'));box.append(top);const line=el('div','bar-chords');for(const seg of bar.segments){const b=el('button','chord');b.type='button';b.dataset.startBeat=String(seg.startBeat);b.setAttribute('aria-pressed','false');b.style.flexGrow=String(seg.beats);b.append(el('span','symbol',seg.chord.name),el('small','',`${seg.beats}拍`));b.addEventListener('click',()=>jump(seg.startBeat));line.append(b);}box.append(line);const meter=el('div','active-bar-meter');meter.setAttribute('aria-hidden','true');for(let i=0;i<4;i++)meter.append(el('i'));box.append(meter);row.append(box);}}
+function boardFragment(start,end,chord,tones){
+ const board=el('div','fretboard');board.style.setProperty('--fret-count',String(end-start+1));board.setAttribute('role','img');board.setAttribute('aria-label',`${chord.name} ${start}〜${end}フレット`);const byPc=new Map(tones.map(t=>[mod(chord.root.pc+t.pc),t]));const markers=new Set([3,5,7,9,12,15,17,19,21]);
+ const header=()=>{board.append(el('div','fret-label'));for(let f=start;f<=end;f++){const label=el('div','fret-label'+(markers.has(f)?' inlay-number':''),String(f));board.append(label);}};
+ header();for(let s=0;s<6;s++){board.append(el('div','string-label',STRINGS[s]));for(let f=start;f<=end;f++){const cell=el('div','fret-cell'+(f===0?' open':markers.has(f)?' inlay':''));cell.dataset.string=String(s+1);cell.dataset.fret=String(f);cell.style.setProperty('--string-thickness',`${1+s*.2}px`);const t=byPc.get(mod(TUNING[s]+f));if(t){const isRoot=t.degree===1;const dot=el('span','note-dot'+(isRoot?' root':''),state.label==='note'?noteName(chord.root,t):toneLabel(t));dot.dataset.degree=toneLabel(t);dot.title=`${STRINGS[s]}弦 · ${f}F　${noteName(chord.root,t)}（${toneLabel(t)}）`;cell.append(dot);}board.append(cell);}}
+ header();return board;
+}
+function renderBoard(){const chord=currentSegment().chord,tones=displayedTones(chord,state.display);$('currentChord').textContent=chord.name;$('currentTones').replaceChildren(...tones.map(t=>el('span','',`${toneLabel(t)} · ${noteName(chord.root,t)}`)));$('currentScale').textContent=`参考スケール：${chord.root.text} ${SCALE_DEFS[chord.scale].title}`;$('theoryLegend').textContent=state.display==='scale'?'スケール音＋コード指定音':'';$('fullBoard').replaceChildren(boardFragment(0,21,chord,tones));$('compactBoard').replaceChildren(boardFragment(0,10,chord,tones),boardFragment(11,21,chord,tones));$('degreeMode').setAttribute('aria-pressed',String(state.label==='degree'));$('noteMode').setAttribute('aria-pressed',String(state.label==='note'));$('display').value=state.display;}
+function updateTimeline(seg,force){const within=state.beat%4,barNo=Math.floor(state.beat/4);let activeBtn=null;for(const bar of $('timeline').querySelectorAll('.bar')){const isBar=Number(bar.dataset.bar)===barNo;bar.classList.toggle('current-bar',isBar);for(const [i,tick] of [...bar.querySelectorAll('.active-bar-meter i')].entries())tick.classList.toggle('past',isBar&&i<=within);for(const btn of bar.querySelectorAll('.chord')){const yes=Number(btn.dataset.startBeat)===seg.startBeat;btn.classList.toggle('active',yes);btn.setAttribute('aria-pressed',String(yes));if(yes)activeBtn=btn;}}
+ if(activeBtn&&force){const row=$('timeline'),card=activeBtn.closest('.bar');const left=card.offsetLeft-row.offsetLeft;if(card.offsetLeft<row.scrollLeft+row.offsetLeft||card.offsetLeft+card.offsetWidth>row.offsetLeft+row.scrollLeft+row.clientWidth){row.scrollTo({left:Math.max(0,left-2),behavior:'auto'});}}
+}
+function render(force=false){if(!progression)return;const seg=currentSegment(),key=`${state.progressionId}:${seg.startBeat}`,changed=key!==lastSegmentKey;if(changed||force)renderBoard();lastSegmentKey=key;const barNo=Math.floor(state.beat/4);$('measureStatus').textContent=`${barNo+1}/${progression.bars.length} 小節 · 4/4`;$('beats').replaceChildren(...Array.from({length:4},(_,i)=>el('span','beat'+(state.beat%4===i?' active':''),String(i+1))));$('beats').setAttribute('aria-label',`第${state.beat%4+1}拍`);$('play').textContent=state.running?'■ ストップ':'▶ スタート';$('transportStatus').textContent=state.running?`再生中　·　第${state.loopCount}周　·　${state.bpm} BPM`:`停止中　·　コードをクリックして練習位置を選択`;updateTimeline(seg,changed||force);}
+async function ensureAudio(){if(!state.metronome)return;try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;if(!audioContext)audioContext=new C();if(audioContext.state==='suspended')await audioContext.resume();}catch(e){/* Visual timing still works without audio. */}}
+function tickAudio(){if(!state.metronome||!audioContext||audioContext.state!=='running')return;try{const t=audioContext.currentTime,osc=audioContext.createOscillator(),gain=audioContext.createGain();osc.type='triangle';osc.frequency.setValueAtTime(state.beat%4===0?1350:950,t);gain.gain.setValueAtTime(.001,t);gain.gain.exponentialRampToValueAtTime(.16,t+.002);gain.gain.exponentialRampToValueAtTime(.001,t+.045);osc.connect(gain);gain.connect(audioContext.destination);osc.start(t);osc.stop(t+.05);}catch(e){/* Audio unavailable; keep visual timing. */}}
+const beatDuration=()=>60000/state.bpm;
+function scheduleNext(){clearTimeout(timer);if(!state.running)return;timer=setTimeout(()=>{if(!state.running)return;state.beat++;if(state.beat>=progression.totalBeats){state.beat=0;state.loopCount++;}render();tickAudio();const now=performance.now();nextDeadline+=beatDuration();if(nextDeadline<now)nextDeadline=now+beatDuration();scheduleNext();},Math.max(0,nextDeadline-performance.now()));}
+async function start(){if(state.running)return;const token=++playToken;state.running=true;render();await ensureAudio();if(!state.running||token!==playToken)return;tickAudio();nextDeadline=performance.now()+beatDuration();scheduleNext();}
+function stop(doRender=true){++playToken;clearTimeout(timer);timer=null;state.running=false;if(doRender&&progression)render();}
+function jump(beat){state.beat=mod(beat,progression.totalBeats);render(true);if(state.running){tickAudio();nextDeadline=performance.now()+beatDuration();scheduleNext();}}
+function setBpm(v){state.bpm=clampBpm(v);$('tempoRange').value=String(state.bpm);$('tempoNumber').value=String(state.bpm);if(state.running){nextDeadline=performance.now()+beatDuration();scheduleNext();render();}persist();}
+function editorMessage(msg,kind=''){const m=$('editorMessage');m.textContent=msg;m.className='message'+(kind?' '+kind:'');}
+function openEditor(mode){stop();const p=selected(),custom=saved.custom.some(x=>x.id===p.id);editingId=mode==='edit'&&custom?p.id:null;$('editorTitle').textContent=editingId?'コード進行を編集':'コード進行を追加';$('deleteProgression').hidden=!editingId;$('progressionName').value=editingId?p.name:mode==='edit'?`${p.name}（コピー）`:'';$('progressionSource').value=mode==='edit'?p.source:'| Am7 | D7 | Gmaj7 | Cmaj7 |';$('editor').hidden=false;editorMessage();$('progressionName').focus({preventScroll:true});$('editor').scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});}
+function closeEditor(){$('editor').hidden=true;editingId=null;editorMessage();}
+function saveEditor(){try{const name=$('progressionName').value.trim(),source=$('progressionSource').value.trim();if(!name)throw Error('進行名を入力してください。');const parsed=parseProgression(source);if(!parsed.segments.length)throw Error('コード進行が空です。');let id=editingId;if(id){const i=saved.custom.findIndex(x=>x.id===id);if(i<0)throw Error('編集する進行が見つかりません。');saved.custom[i]={id,name,source};}else{id='u-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,8);saved.custom.push({id,name,source});}setupProgression(id);editingId=id;$('editorTitle').textContent='コード進行を編集';$('deleteProgression').hidden=false;editorMessage(storageOk?`${parsed.bars.length}小節の進行を保存しました。`:'進行を追加しましたが、このブラウザでは永続保存できません。',storageOk?'ok':'error');}catch(e){editorMessage(e.message,'error');}}
+function removeEditor(){if(!editingId)return;const p=saved.custom.find(x=>x.id===editingId);if(!p)return;if(!window.confirm(`「${p.name}」を削除しますか？`))return;saved.custom=saved.custom.filter(x=>x.id!==editingId);setupProgression(PRESETS[0].id);closeEditor();}
+$('progression').addEventListener('change',e=>{closeEditor();setupProgression(e.target.value);});
+$('play').addEventListener('click',()=>state.running?stop():start());$('rewind').addEventListener('click',()=>{state.loopCount=1;jump(0);});$('tempoRange').addEventListener('input',e=>setBpm(e.target.value));$('tempoNumber').addEventListener('change',e=>setBpm(e.target.value));$('tempoNumber').addEventListener('keydown',e=>{if(e.key==='Enter'){setBpm(e.target.value);e.target.blur();}});
+$('metronome').addEventListener('change',e=>{state.metronome=e.target.checked;ensureAudio();persist();});$('display').addEventListener('change',e=>{state.display=e.target.value;renderBoard();persist();});$('degreeMode').addEventListener('click',()=>{state.label='degree';renderBoard();persist();});$('noteMode').addEventListener('click',()=>{state.label='note';renderBoard();persist();});
+$('newProgression').addEventListener('click',()=>openEditor('new'));$('editProgression').addEventListener('click',()=>openEditor('edit'));$('cancelEdit').addEventListener('click',closeEditor);$('saveProgression').addEventListener('click',saveEditor);$('deleteProgression').addEventListener('click',removeEditor);
+document.addEventListener('keydown',e=>{if(e.code==='Space'&&!['INPUT','BUTTON','SELECT','TEXTAREA'].includes(document.activeElement?.tagName)){e.preventDefault();state.running?stop():start();}});document.addEventListener('visibilitychange',()=>{if(document.hidden&&state.running)stop();});
+$('tempoRange').value=$('tempoNumber').value=String(state.bpm);$('metronome').checked=state.metronome;$('display').value=state.display;$('storageWarning').hidden=storageOk;setupProgression(state.progressionId);
+</script>
+</body>
+</html>
