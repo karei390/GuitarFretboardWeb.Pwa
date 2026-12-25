@@ -17,7 +17,7 @@
 </head>
 <body>
 <main>
- <header><div><h1>Bass Fretboard Practice</h1><p>コード進行に合わせて、自由にアルペジオを練習する。</p></div><span class="version">4弦・標準チューニング（E–A–D–G）　v1.0</span></header>
+ <header><div><h1>Bass Fretboard Practice</h1><p>コード進行に合わせて、自由にアルペジオを練習する。</p></div><span class="version">4弦・標準チューニング（E–A–D–G）　v1.1</span></header>
  <section class="panel" aria-label="練習設定">
   <div class="toolbar">
    <label class="progression-select">コード進行<select id="progression"></select></label>
@@ -44,7 +44,7 @@
  <section id="editor" class="panel editor" hidden aria-label="コード進行の追加と編集">
   <div class="editor-heading"><h2 id="editorTitle">コード進行を追加</h2><div class="editor-actions"><button id="deleteProgression" type="button" class="danger" hidden>削除</button><button id="cancelEdit" type="button">閉じる</button><button class="primary" id="saveProgression" type="button">保存</button></div></div>
   <div class="editor-fields"><label>進行名<input id="progressionName" placeholder="例：My Jazz Funk" maxlength="80"></label><label>コード進行<textarea id="progressionSource" rows="3" placeholder="| Am7 | D7 | Gmaj7 | Cmaj7 |" spellcheck="false"></textarea></label></div>
-  <div class="help"><code>| Dm7 | G7 | Cmaj7 | Cmaj7 |</code>　縦線「|」または改行で小節を区切ります。<br><code>| Dm7 G7 | Cmaj7 |</code>　1小節に2コードなら2拍ずつ、4コードなら1拍ずつ。<br><code>| Dm7:1 G7:3 |</code>　「:拍数」で4拍内の配分を指定できます。</div>
+  <div class="help"><code>| Dm7 | G7 | Cmaj7 | Cmaj7 |</code>　縦線「|」または改行で小節を区切ります。<br><code>| Dm7 G7 | Cmaj7 |</code>　1小節に2コードなら2拍ずつ、4コードなら1拍ずつ。<br><code>| Dm7:1 G7:3 |</code>　「:拍数」で4拍内の配分を指定できます。<br><code>| Cmaj7 | % | Dm7 G7 | % |</code>　「%」で直前の1小節を繰り返します。拍数も引き継ぎ、連続して使用できます。</div>
   <div class="support-list">対応例：C、Cm、Cmaj7、Cm7、C7、C6、Cdim7、Cm7♭5、C7sus4、C9、C13、C7♭9、C7alt、Cmaj7♯11、C/E</div>
   <p id="editorMessage" class="message" role="status"></p>
  </section>
@@ -125,9 +125,14 @@ function parseProgression(source){
  // Arrows, vertical bars and newlines are measure separators. Whitespace separates chords inside a measure.
  const pieces=raw.replace(/→|->|｜/g,'|').split(/[|\n\r]+/).map(v=>v.trim()).filter(Boolean);
  if(!pieces.length||pieces.length>128)throw Error('小節数は1〜128小節にしてください。');
- const bars=[];let absolute=0;
+ const bars=[];let absolute=0;let previousMeasure=null;
  for(let b=0;b<pieces.length;b++){
-  const entries=pieces[b].split(/\s+/).filter(Boolean);if(entries.length>4)throw Error(`${b+1}小節目：1小節は最大4コードです。`);
+  let measure=pieces[b];
+  if(measure==='%'||measure==='％'){
+   if(previousMeasure===null)throw Error(`${b+1}小節目：% は直前の小節がないため使用できません。`);
+   measure=previousMeasure;
+  }else previousMeasure=measure;
+  const entries=measure.split(/\s+/).filter(Boolean);if(entries.length>4)throw Error(`${b+1}小節目：1小節は最大4コードです。`);
   const parsed=entries.map(v=>{const m=v.match(/^(.*?)(?::(\d+))?$/);if(!m||!m[1])throw Error(`${b+1}小節目：コード名がありません。`);let beats=m[2]===undefined?null:Number(m[2]);if(beats!==null&&(!Number.isInteger(beats)||beats<1||beats>4))throw Error(`${b+1}小節目：拍数は1〜4です。`);return {chord:parseChord(m[1]),beats};});
   const specified=parsed.reduce((a,v)=>a+(v.beats||0),0),unset=parsed.filter(v=>v.beats===null).length,remaining=4-specified;
   if(unset?(remaining<unset||remaining%unset!==0):(remaining!==0))throw Error(`${b+1}小節目：4拍になるよう「コード:拍数」を指定してください。`);
